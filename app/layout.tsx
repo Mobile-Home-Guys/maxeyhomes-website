@@ -13,6 +13,7 @@ import { callBar, chatWidget, floatingCall } from "@/lib/page-config";
 import { skin, skinStyles, type FontChoice } from "@/lib/skin";
 import { site } from "@/lib/site";
 import "./globals.css";
+import { GA4_BOOT, GA4_ID } from "@/lib/analytics";
 
 /* Every family a skin can ask for. `next/font` has to see these calls
    literally to self-host the files at build time, so they are all declared
@@ -132,6 +133,10 @@ export default function RootLayout({
       className={`${uiSans.variable} ${monoFace.variable} ${displaySerif.variable} ${grotesk.variable} h-full antialiased`}
     >
       <head>
+        {/* Google tag (gtag.js) — GA4. First in the head, as Google asks,
+            so it loads on every page. */}
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`} />
+        <script dangerouslySetInnerHTML={{ __html: GA4_BOOT }} />
         <style dangerouslySetInnerHTML={{ __html: SKIN_CSS }} />
         {/* The phone strip's height, published where the rest of the page can
             offset against it. `app/globals.css` defaults it to zero, so the

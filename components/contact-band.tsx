@@ -6,6 +6,7 @@ import { EMPTY_LEAD_STATE } from "@/lib/land/lead";
 import { cx, Icon } from "./ui";
 import { LeadContext } from "./lead-context";
 import { site } from "@/lib/site";
+import { useLeadEvent } from "@/components/use-lead-event";
 
 const BUDGETS = [
   { value: "", label: "Select a range" },
@@ -33,6 +34,7 @@ const BUDGETS = [
  */
 export function ContactBand() {
   const [state, action, pending] = useActionState(requestPreApproval, EMPTY_LEAD_STATE);
+  useLeadEvent(state.status === "ok", "contact_band");
   const err = state.fieldErrors ?? {};
   const was = state.values ?? {};
 

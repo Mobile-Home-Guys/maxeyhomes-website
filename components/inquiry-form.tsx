@@ -6,6 +6,7 @@ import { listings, seriesLabel } from "@/lib/homes";
 import { EMPTY_WALKTHROUGH_STATE, TIME_SLOTS } from "@/lib/walkthrough";
 import { LeadContext } from "./lead-context";
 import { buttonStyles, cx, Icon } from "./ui";
+import { useLeadEvent } from "@/components/use-lead-event";
 
 /**
  * The walkthrough request, on the contact page and at the foot of every
@@ -31,6 +32,7 @@ export function InquiryForm({
     requestWalkthrough,
     EMPTY_WALKTHROUGH_STATE,
   );
+  useLeadEvent(state.status === "ok", "enquiry");
   const errors = state.fieldErrors ?? {};
   const was = state.values ?? {};
 

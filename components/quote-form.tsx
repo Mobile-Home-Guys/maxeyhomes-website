@@ -6,6 +6,7 @@ import { LeadContext } from "./lead-context";
 import { EMPTY_LEAD_STATE } from "@/lib/land/lead";
 import { cx, Icon } from "./ui";
 import { site } from "@/lib/site";
+import { useLeadEvent } from "@/components/use-lead-event";
 
 /* Four answers that actually change what we say back. Anything more and the
    card stops being a thing somebody fills in on the way past. */
@@ -42,6 +43,7 @@ const BUDGETS = [
  */
 export function QuoteForm() {
   const [state, action, pending] = useActionState(requestPreApproval, EMPTY_LEAD_STATE);
+  useLeadEvent(state.status === "ok", "quote");
   const err = state.fieldErrors ?? {};
   const was = state.values ?? {};
 

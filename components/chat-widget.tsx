@@ -15,6 +15,7 @@ import { qwPages } from "@/lib/prequalify";
 import { site } from "@/lib/site";
 import { useSavedHomes } from "./saved-homes";
 import { cx, Icon } from "./ui";
+import { trackLead } from "@/lib/analytics";
 
 /* Routes that own the whole screen — the same two the floating call button
    stays off, for the same reason: a visitor part-way through a long form does
@@ -206,6 +207,7 @@ export function ChatWidget() {
         if (!partialSent.current && nextAnswers.name && digits(nextAnswers.phone ?? "").length >= 10) {
           partialSent.current = true;
           void send(nextAnswers, nextTurns, false);
+          trackLead("chat");
         }
         return;
       }
@@ -214,6 +216,8 @@ export function ChatWidget() {
       setStep(nextStep);
       setStatus("sending");
       const ok = await send(nextAnswers, nextTurns, true);
+      /* Counted once per chat: here only if the early post never went. */
+      if (ok && !partialSent.current) trackLead("chat");
       setStatus(ok ? "done" : "failed");
     },
     [answers, send, step, turns],
