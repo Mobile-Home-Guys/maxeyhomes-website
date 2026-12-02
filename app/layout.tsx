@@ -61,6 +61,7 @@ const SKIN_CSS =
   `--font-family-mono:${stack(skin.fonts.mono)}}`;
 
 export const metadata: Metadata = {
+  verification: { google: "oEjv0L-KY9qqRITpc1onVSjNWCYt4jAKs0qW86dBGQs" },
   metadataBase: new URL(site.url),
   title: {
     default: `${site.name} — ${site.tagline}`,
