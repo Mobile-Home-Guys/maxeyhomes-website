@@ -33,7 +33,7 @@ export type LegalSection = {
   body: (string | string[])[];
 };
 
-export const privacyUpdated = "2026-01-01";
+export const privacyUpdated = "2026-12-02";
 export const termsUpdated = "2026-01-01";
 
 export const privacy: LegalSection[] = [
@@ -46,7 +46,7 @@ export const privacy: LegalSection[] = [
   {
     heading: "What we collect",
     body: [
-      "Only what you type into a form, plus the ordinary technical record of a web request:",
+      "What you type into a form, plus the ordinary technical record of a web request:",
       [
         "Your name, phone number and email address, when you send an enquiry or ask to be pre-approved.",
         "Whatever else you tell us in a message — the county you are looking at, a parcel number, a budget.",
@@ -59,6 +59,12 @@ export const privacy: LegalSection[] = [
     heading: "What stays in your browser",
     body: [
       "Homes you save, and your light or dark theme preference, are stored in your own browser and never sent to us. Clearing your site data deletes them and there is no copy on our side to delete.",
+    ],
+  },
+  {
+    heading: "Website analytics",
+    body: [
+      "This website uses Google Analytics to understand how visitors use it, such as which pages are viewed and when a form is sent. Google Analytics uses cookies and receives information such as your IP address, browser and device type, and the pages you visit. Google handles that information under its own privacy policy. You can block these cookies in your browser settings or with Google's opt-out browser add-on.",
     ],
   },
   {
