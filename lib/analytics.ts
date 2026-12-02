@@ -16,11 +16,30 @@ declare global {
   }
 }
 
+/*
+ * The lead forms carry a hidden `company` field as a spam trap: a bot that
+ * fills it is told "thanks" but nothing is sent on. Remember whether the last
+ * form submitted on the page had it filled, so that "thanks" is not counted.
+ */
+let lastSubmitWasTrap = false;
+if (typeof document !== "undefined") {
+  document.addEventListener(
+    "submit",
+    (event) => {
+      const form = event.target instanceof HTMLFormElement ? event.target : null;
+      const trap = form?.elements.namedItem("company");
+      lastSubmitWasTrap = trap instanceof HTMLInputElement && trap.value.trim() !== "";
+    },
+    true,
+  );
+}
+
 /**
  * A lead went through: GA4's recommended `generate_lead` event, sent to the
- * GA4 property only. `form` says which form it came from.
+ * GA4 property only. `form` says which form it came from. Skipped when the
+ * submission tripped the spam trap.
  */
 export function trackLead(form: string) {
-  if (typeof window === "undefined") return;
+  if (typeof window === "undefined" || lastSubmitWasTrap) return;
   window.gtag?.("event", "generate_lead", { form_name: form, send_to: GA4_ID });
 }
