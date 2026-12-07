@@ -225,9 +225,9 @@ const defaultTags = () =>
     .filter(Boolean);
 
 /**
- * The tag that means "this person came off the website", and the one tag not
- * sent with the upsert — it is applied afterwards, on its own, so that the
- * order of operations is ours. See `cycleLeadTag`.
+ * The tag that means "this person came off the website". Like every other
+ * tag it is not sent with the upsert; it is applied afterwards, on its own,
+ * so that the order of operations is ours. See `cycleLeadTag`.
  */
 const leadTag = () =>
   process.env.GHL_LEAD_TAG === undefined
@@ -258,7 +258,8 @@ export async function upsertContact(contact: GhlContact): Promise<string | undef
     ...(contact.city ? { city: contact.city } : {}),
     ...(contact.state ? { state: contact.state } : {}),
     source: contact.source ?? "Website",
-    tags: [...new Set([...(contact.tags ?? []), ...defaultTags()])],
+    /* No `tags` here: on an existing contact the upsert replaces every tag it
+       already has. They are added below through the tag endpoint, which adds. */
     customFields: customFieldPayload(contact.fields ?? {}, ids),
   };
 
@@ -271,8 +272,14 @@ export async function upsertContact(contact: GhlContact): Promise<string | undef
   const contactId = created.id;
   if (!contactId) return undefined;
 
-  /* All three of these are extras: a lead that landed but whose note failed
-     is still a lead, so none of them is allowed to fail the submission. */
+  /* All of these are extras: a lead that landed but whose note failed is
+     still a lead, so none of them is allowed to fail the submission. */
+  const tags = [...new Set([...(contact.tags ?? []), ...defaultTags()])];
+  if (tags.length) {
+    await addTags(contactId, tags).catch((err) =>
+      console.error("[ghl] website tags failed", err),
+    );
+  }
   if (contact.retag !== false) {
     await cycleLeadTag(contactId, body.new === true, created.tags ?? []).catch((err) =>
       console.error("[ghl] lead tag failed", err),
