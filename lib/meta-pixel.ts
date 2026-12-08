@@ -48,6 +48,9 @@ function newId(): string {
  * the form's hidden field and the Lead event read the same one; rotated once
  * the Lead has fired, so a second enquiry is a second lead. Browser only.
  */
+/** Used when sessionStorage is blocked, so the pixel still gets an id for the lead. */
+let memoryLeadId: string | undefined;
+
 export function leadEventId(): string | undefined {
   if (!META_PIXEL_ID || typeof window === "undefined") return undefined;
   try {
@@ -57,12 +60,14 @@ export function leadEventId(): string | undefined {
     window.sessionStorage.setItem(LEAD_KEY, id);
     return id;
   } catch {
-    return undefined;
+    memoryLeadId ??= newId();
+    return memoryLeadId;
   }
 }
 
 /** Drops the current id and tells the forms on the page to pick up a new one. */
 export function rotateLeadEventId(): void {
+  memoryLeadId = undefined;
   try {
     window.sessionStorage.removeItem(LEAD_KEY);
   } catch {
