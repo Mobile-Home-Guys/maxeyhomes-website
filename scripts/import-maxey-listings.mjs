@@ -384,6 +384,12 @@ for (const row of feed) {
   if (named) PLAN_BY_CODE.set(code, named);
 }
 
+/* Feed rows Maxey has asked to take off the site, by their exact title. The
+   feed carries "Prime Series / 3276H42P03" beside "Prime 3276H42P03"; the
+   second is the one on the lot, and the first is dropped so a re-import does
+   not bring the duplicate back. */
+const DROPPED = new Set(["Prime Series / 3276H42P03"]);
+
 const seen = new Map();
 const entries = [];
 const lot = [];
@@ -398,6 +404,7 @@ for (const row of feed) {
     stats.marathonSkipped = (stats.marathonSkipped ?? 0) + 1;
     continue;
   }
+  if (DROPPED.has(row.title)) continue;
   const { series, model } = splitTitle(row.title);
   const type = TYPE[row.homeType];
   if (!type) {

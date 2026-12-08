@@ -17,7 +17,7 @@
  * Written in builder order — Clayton, then Marathon, then Champion — which
  * is the order /listings shows by default.
  *
- * 100 homes: 49 double, 12 tiny, 39 single.
+ * 99 homes: 48 double, 12 tiny, 39 single.
  *
  * Anything a human decides — what is standing on the lot, what is featured,
  * what is sold — is NOT in here. That lives in `lotState` in
@@ -1043,24 +1043,6 @@ export const catalogue: CatalogueEntry[] = [
     scenes: [],
     sourceUrl: "https://marathonhomes.com/floorplans/the-jefferson/",
     planImage: "/photos/plans/the-jefferson.webp",
-  },
-  {
-    slug: "prime-series-3276h42p03",
-    name: "Prime Series / 3276H42P03",
-    construction: "manufactured",
-    builder: "Champion Homes",
-    series: "Prime Series",
-    model: "3276H42P03",
-    beds: 4,
-    baths: 2,
-    sqft: 2305,
-    sections: "double",
-    sizeCategory: "double",
-    tourUrl: "https://my.matterport.com/show/?play=1&m=1XkaEkEvkvg",
-    tagline: "All sizes and dimensions are nominal or based on approximate builder measurements. The builder reserves the right to make changes due to any changes in material, color, specifications, and features anytime without notice or obligation.",
-    scenes: [{"kind":"exterior","caption":"Prime Series / 3276H42P03 — representative Prime Series double-section exterior, not this exact model"}],
-    sourceUrl: "https://www.maxeycustomhomes.com/api/listings?includeSold=1",
-    planImage: "/photos/plans/prime-series-3276h42p03.webp",
   },
   {
     slug: "prime-series-3272h52p03",

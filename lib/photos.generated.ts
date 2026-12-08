@@ -91,7 +91,6 @@ export const importedPhotos: Record<string, string> = {
   "mini-series-tulip/kitchen": "/photos/homes/mini-series-tulip-kitchen.webp",
   "mini-series-tulip/bedroom": "/photos/homes/mini-series-tulip-bedroom.webp",
   "mini-series-tulip/bath": "/photos/homes/mini-series-tulip-bath.webp",
-  "prime-series-3276h42p03/exterior": "/photos/homes/prime-series-3276h42p03-exterior.webp",
   "prime-series-3272h52p03/exterior": "/photos/homes/prime-series-3272h52p03-exterior.webp",
   "prime-series-3266h42p08/exterior": "/photos/homes/prime-series-3266h42p08-exterior.webp",
   "prime-series-2876h53p01/exterior": "/photos/homes/prime-series-2876h53p01-exterior.webp",
