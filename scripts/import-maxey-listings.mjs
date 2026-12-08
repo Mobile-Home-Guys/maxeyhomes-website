@@ -385,10 +385,10 @@ for (const row of feed) {
 }
 
 /* Feed rows Maxey has asked to take off the site, by their exact title. The
-   feed carries "Prime Series / 3276H42P03" beside "Prime 3276H42P03"; the
-   second is the one on the lot, and the first is dropped so a re-import does
-   not bring the duplicate back. */
-const DROPPED = new Set(["Prime Series / 3276H42P03"]);
+   feed carries "Prime 3276H42P03" (1,700 sq ft) beside "Prime Series /
+   3276H42P03" (2,305 sq ft); the second is the one on the lot, and the first
+   is dropped so a re-import does not bring it back. */
+const DROPPED = new Set(["Prime 3276H42P03"]);
 
 const seen = new Map();
 const entries = [];
