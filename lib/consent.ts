@@ -15,11 +15,15 @@
  *    ad sharing: no Meta pixel, no Meta server event, and Google ads data
  *    restricted. Analytics page counts still run for US visitors.
  *
- * Where a visitor is: a US-style time zone (`America/…`) decides it with no
- * request at all, so US pages carry no extra wait. Any other time zone asks
- * `/api/tracking-region`, which reads the country Vercel puts on the request
- * from the visitor's IP. Google also applies its own region list below, so
- * the Google tag is held in the EEA/UK/CH even if that check never answers.
+ * Where a visitor is: `/api/tracking-region` reads the country Vercel puts
+ * on the request from the visitor's IP, once per browser session. A device's
+ * time zone is not where it is, so it never decides; it only picks the wait.
+ * With a US-style time zone (`America/…`) the Google tag is not held for the
+ * answer, and if the check fails, tracking runs as before. Any other time zone
+ * holds the Google tag up to two seconds for the answer, and a failed check
+ * shows the banner. Google also applies its own region list below, so the
+ * Google tag is held in the EEA/UK/CH whatever the check says. The Meta pixel
+ * always waits for the answer.
  *
  * Not legal advice; the country list is the usual opt-in set and can grow.
  */
@@ -49,7 +53,7 @@ export const STATE_EVENT = "site:tracking";
  *  - `on`: track as normal.
  *  - `off`: declined, opted out, or Global Privacy Control.
  *  - `ask`: in a consent country with no choice yet; the banner shows.
- *  - `pending`: waiting on `/api/tracking-region` (non-US time zones only).
+ *  - `pending`: waiting on `/api/tracking-region` (first page of a session).
  */
 export type TrackingState = "on" | "off" | "ask" | "pending";
 
@@ -76,11 +80,17 @@ export const CONSENT_BOOT =
   `if(c==='granted'){g('consent','update',${ALL_GRANTED});set('on');return}` +
   `if(c==='denied'){g('consent','update',${ALL_DENIED});set('off');return}` +
   "var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}" +
-  "if(/^America\\//.test(tz)){set('on');return}" +
-  `g('consent','default',Object.assign({wait_for_update:2000},${ALL_DENIED}));set('pending');` +
+  "var us=/^America\\//.test(tz),r=null;try{r=sessionStorage.getItem('site:region')}catch(e){}" +
+  /* Apply the region answer only if nothing was settled meanwhile: a footer
+   * opt-out tapped while the lookup was out must not be undone by it. */
+  `function done(a){var x=null;try{x=localStorage.getItem('${CHOICE_KEY}')}catch(e){}if(x||w.__siteTracking!=='pending')return;` +
+  `if(a==='ok'){g('consent','update',${ALL_GRANTED});set('on')}else if(a==='us'){set('on')}else{set('ask')}}` +
+  "if(r==='ok'||r==='ask'){set('pending');done(r);return}" +
+  `if(!us)g('consent','default',Object.assign({wait_for_update:2000},${ALL_DENIED}));set('pending');` +
   "fetch('/api/tracking-region',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){" +
-  `if(j&&j.ask===false){g('consent','update',${ALL_GRANTED});set('on')}else{set('ask')}` +
-  "}).catch(function(){set('ask')})})();";
+  "var a=j&&j.ask===false?'ok':j&&j.ask===true?'ask':null;" +
+  "if(a){try{sessionStorage.setItem('site:region',a)}catch(e){}}done(a||(us?'us':'ask'))" +
+  "}).catch(function(){done(us?'us':'ask')})})();";
 
 /**
  * Server side: may this request's lead or booking be sent to Meta? No when
