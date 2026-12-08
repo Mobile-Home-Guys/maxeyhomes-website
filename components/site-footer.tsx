@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Container, Icon } from "./ui";
 import { footerNav, legalNav } from "@/lib/navigation";
 import { site } from "@/lib/site";
+import { PrivacyChoices } from "@/components/privacy-choices";
 
 /* A business name that already ends in a full stop must not take a second one
    when a sentence ends with it. */
@@ -82,6 +83,7 @@ export function SiteFooter() {
                 {item.label}
               </Link>
             ))}
+            <PrivacyChoices />
           </div>
         </div>
 

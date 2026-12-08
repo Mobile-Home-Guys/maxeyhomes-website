@@ -16,6 +16,8 @@ import { skin, skinStyles, type FontChoice } from "@/lib/skin";
 import { site } from "@/lib/site";
 import "./globals.css";
 import { GA4_BOOT, GA4_ID } from "@/lib/analytics";
+import { CookieBanner } from "@/components/cookie-banner";
+import { CONSENT_BOOT } from "@/lib/consent";
 
 /* Every family a skin can ask for. `next/font` has to see these calls
    literally to self-host the files at build time, so they are all declared
@@ -136,6 +138,9 @@ export default function RootLayout({
       className={`${uiSans.variable} ${monoFace.variable} ${displaySerif.variable} ${grotesk.variable} h-full antialiased`}
     >
       <head>
+        {/* Ad-tracking consent, before any tag: Google defaults, the visitor's
+            choice and Global Privacy Control. See `lib/consent.ts`. */}
+        <script dangerouslySetInnerHTML={{ __html: CONSENT_BOOT }} />
         {/* Google tag (gtag.js) — GA4. First in the head, as Google asks,
             so it loads on every page. */}
         <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`} />
@@ -178,6 +183,7 @@ export default function RootLayout({
         {/* The Meta pixel and its phone-tap Contact — both render nothing
             until `NEXT_PUBLIC_META_PIXEL_ID` is set (`lib/meta-pixel.ts`). */}
         <MetaPixel />
+        <CookieBanner />
         <PhoneTapTracking />
       </body>
     </html>

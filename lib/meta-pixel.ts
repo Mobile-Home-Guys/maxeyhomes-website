@@ -1,3 +1,4 @@
+import { trackingState } from "./consent";
 /**
  * The Meta (Facebook) pixel, browser side.
  *
@@ -53,6 +54,8 @@ let memoryLeadId: string | undefined;
 
 export function leadEventId(): string | undefined {
   if (!META_PIXEL_ID || typeof window === "undefined") return undefined;
+  /* Declined, opted out, or not yet asked: no Meta event for this lead. */
+  if (trackingState() !== "on") return undefined;
   try {
     const stored = window.sessionStorage.getItem(LEAD_KEY);
     if (stored && EVENT_ID_PATTERN.test(stored)) return stored;

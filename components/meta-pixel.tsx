@@ -4,6 +4,7 @@ import Script from "next/script";
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { META_PIXEL_ID, fbq, pixelBootScript } from "@/lib/meta-pixel";
+import { useTrackingState } from "@/components/use-tracking-state";
 
 /**
  * Loads the Meta pixel and counts a PageView on every in-site navigation.
@@ -12,6 +13,7 @@ import { META_PIXEL_ID, fbq, pixelBootScript } from "@/lib/meta-pixel";
  * Renders nothing while `NEXT_PUBLIC_META_PIXEL_ID` is unset.
  */
 export function MetaPixel() {
+  const trackingOn = useTrackingState() === "on";
   const pathname = usePathname();
   const first = useRef(true);
 
@@ -23,7 +25,7 @@ export function MetaPixel() {
     fbq()?.("track", "PageView");
   }, [pathname]);
 
-  if (!META_PIXEL_ID) return null;
+  if (!META_PIXEL_ID || !trackingOn) return null;
   return (
     <Script id="meta-pixel" strategy="afterInteractive">
       {pixelBootScript(META_PIXEL_ID)}
