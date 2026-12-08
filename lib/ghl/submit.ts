@@ -24,8 +24,24 @@
 import { mapLead } from "./map";
 import { upsertContact, ghlConfigured } from "./client";
 import type { LeadResult, SiteLead } from "./lead";
+import { sendMetaLead } from "../meta-capi";
 
+/**
+ * Delivers the lead, then — only when it reached GoHighLevel — tells Meta
+ * through the dashboard relay (`lib/meta-capi.ts`, off until its variables
+ * are set). A post that leaves the CRM's tag alone (`retag: false`, the chat
+ * widget's closing post after its opening one landed) is the same inbound,
+ * already sent, so it is not sent twice.
+ */
 export async function submitLead(lead: SiteLead): Promise<LeadResult> {
+  const result = await deliver(lead);
+  if (result.delivered.includes("ghl") && lead.retag !== false) {
+    await sendMetaLead(lead, result.contactId);
+  }
+  return result;
+}
+
+async function deliver(lead: SiteLead): Promise<LeadResult> {
   const delivered: string[] = [];
   const failures: string[] = [];
 

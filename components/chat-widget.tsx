@@ -90,6 +90,10 @@ export function ChatWidget() {
      opening one already did. */
   const partialSent = useRef(false);
   const partialLanded = useRef(false);
+  /* The Meta event id of this conversation's lead. The opening post's Lead
+     rotates the session's id (`lib/meta-pixel.ts`), so the closing post
+     reuses this one rather than reading a fresh one: one chat, one lead. */
+  const metaEventId = useRef<string | undefined>(undefined);
 
   const current = CHAT_SCRIPT[step];
 
@@ -147,6 +151,9 @@ export function ChatWidget() {
 
   const send = useCallback(
     async (next: Answers, transcript: Turn[], final: boolean) => {
+      const found = attribution();
+      metaEventId.current ??= found.metaEventId;
+      if (metaEventId.current) found.metaEventId = metaEventId.current;
       const body = {
         name: next.name,
         phone: next.phone,
@@ -156,7 +163,7 @@ export function ChatWidget() {
         notes: next.notes,
         transcript: transcript.map((t) => `${t.from === "us" ? site.short : "Them"}: ${t.text}`).join("\n"),
         savedHomes: savedRef.current.slice(0, 30).join(","),
-        attribution: attribution(),
+        attribution: found,
         /* One conversation is one inbound. If the opening post already
            landed, it tagged them, and the closing post leaves the tag alone
            rather than firing the CRM's automation a second time. */
@@ -260,6 +267,7 @@ export function ChatWidget() {
   function restart() {
     partialSent.current = false;
     partialLanded.current = false;
+    metaEventId.current = undefined;
     setStep(0);
     setAnswers({});
     setStatus("asking");

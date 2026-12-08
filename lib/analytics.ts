@@ -1,3 +1,5 @@
+import { trackMetaLead } from "./meta-pixel";
+
 /**
  * Google Analytics 4 for this site.
  *
@@ -36,10 +38,12 @@ if (typeof document !== "undefined") {
 
 /**
  * A lead went through: GA4's recommended `generate_lead` event, sent to the
- * GA4 property only. `form` says which form it came from. Skipped when the
+ * GA4 property only, and Meta's Lead (`lib/meta-pixel.ts`). `form` says which form it came from. Skipped when the
  * submission tripped the spam trap.
  */
 export function trackLead(form: string) {
   if (typeof window === "undefined" || lastSubmitWasTrap) return;
   window.gtag?.("event", "generate_lead", { form_name: form, send_to: GA4_ID });
+  /* Meta's Lead, when the pixel is on — a no-op otherwise. */
+  trackMetaLead(form);
 }
