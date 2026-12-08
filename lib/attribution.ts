@@ -16,6 +16,7 @@
  * expires with the tab, and it means the site still sets no cookies at all.
  */
 import type { Attribution } from "./ghl/lead";
+import { leadEventId } from "./meta-pixel";
 
 const KEY = "maxey:attribution";
 
@@ -73,7 +74,14 @@ function firstTouch(): Attribution {
 export function attribution(): Attribution {
   if (typeof window === "undefined") return {};
   const url = new URL(window.location.href);
-  return { ...firstTouch(), conversionPage: cap(url.origin + url.pathname) };
+  /* The Meta Lead's event id, when the pixel is on — see `lib/meta-pixel.ts`.
+     Per lead rather than per session, so it is not part of the first touch. */
+  const metaEventId = leadEventId();
+  return {
+    ...firstTouch(),
+    conversionPage: cap(url.origin + url.pathname),
+    ...(metaEventId ? { metaEventId } : {}),
+  };
 }
 
 /** The same, as the string the hidden field in every form carries. */
@@ -107,6 +115,7 @@ export function parseAttribution(raw: unknown): Attribution {
     "conversionPage",
     "referrer",
     ...PARAMS.map(([, field]) => field),
+    "metaEventId",
   ];
   const out: Attribution = {};
   for (const key of allowed) {

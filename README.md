@@ -274,6 +274,19 @@ GHL fires "Contact Tag Added" on the transition rather than on the state, so
 a returning visitor would otherwise start no workflow at all. `GHL_LEAD_TAG`
 renames it; an empty string switches the behaviour off.
 
+### The Meta pixel
+
+Off until `NEXT_PUBLIC_META_PIXEL_ID` holds the dealer's pixel id (digits
+only). With it set, the browser sends PageView on every page, Lead wherever
+GA4's `generate_lead` fires (`trackLead` in `lib/analytics.ts`), and Contact
+on the first tap of Maxey's own phone number in a visit. With
+`META_EVENTS_SECRET` set as well, every lead that reaches GoHighLevel is also
+sent server-side through the agency dashboard's relay (`lib/meta-capi.ts`,
+`META_EVENTS_URL` to point it elsewhere), with the same event id the browser
+used so Meta counts it once. `META_TEST_EVENT_CODE` sends it to Events
+Manager's Test events tab instead. A relay failure is logged and never holds
+up or changes the lead.
+
 ### The chat widget
 
 Two of them, and you pick one.

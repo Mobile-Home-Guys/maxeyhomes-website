@@ -4,6 +4,8 @@ import Script from "next/script";
 import { CALL_BAR_HEIGHT } from "@/components/call-bar";
 import { ChatWidget } from "@/components/chat-widget";
 import { FloatingCall } from "@/components/floating-call";
+import { MetaPixel } from "@/components/meta-pixel";
+import { PhoneTapTracking } from "@/components/phone-tap-tracking";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { SavedHomesProvider } from "@/components/saved-homes";
@@ -173,6 +175,10 @@ export default function RootLayout({
             chatWidget && <ChatWidget />
           )}
         </SavedHomesProvider>
+        {/* The Meta pixel and its phone-tap Contact — both render nothing
+            until `NEXT_PUBLIC_META_PIXEL_ID` is set (`lib/meta-pixel.ts`). */}
+        <MetaPixel />
+        <PhoneTapTracking />
       </body>
     </html>
   );
