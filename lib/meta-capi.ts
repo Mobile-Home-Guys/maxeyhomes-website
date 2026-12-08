@@ -24,6 +24,7 @@ import { createHash } from "node:crypto";
 import { cookies, headers } from "next/headers";
 import { EVENT_ID_PATTERN, META_PIXEL_ID } from "./meta-pixel";
 import type { SiteLead } from "./ghl/lead";
+import { STATE_COOKIE, serverMayTrack } from "./consent";
 
 const DEFAULT_RELAY = "https://mediabuyer.mhgbrain.com/api/meta/events";
 
@@ -98,6 +99,15 @@ export async function sendMetaLead(lead: SiteLead, contactId?: string): Promise<
     let fbc: string | undefined;
     try {
       const h = await headers();
+      /* Declined, opted out (or Global Privacy Control), or a consent country
+         without an accept: send Meta nothing (`lib/consent.ts`). */
+      const consentCookies = await cookies();
+      const mayTrack = serverMayTrack({
+        country: h.get("x-vercel-ip-country"),
+        gpc: h.get("sec-gpc"),
+        stateCookie: consentCookies.get(STATE_COOKIE)?.value,
+      });
+      if (!mayTrack) return;
       ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || undefined;
       userAgent = h.get("user-agent") ?? undefined;
       const c = await cookies();

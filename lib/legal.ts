@@ -33,8 +33,8 @@ export type LegalSection = {
   body: (string | string[])[];
 };
 
-export const privacyUpdated = "2026-12-02";
-export const termsUpdated = "2026-01-01";
+export const privacyUpdated = "2026-12-08";
+export const termsUpdated = "2026-12-08";
 
 export const privacy: LegalSection[] = [
   {
@@ -62,16 +62,30 @@ export const privacy: LegalSection[] = [
     ],
   },
   {
-    heading: "Website analytics",
+    heading: "Measuring our ads",
     body: [
-      "This website uses Google Analytics to understand how visitors use it, such as which pages are viewed and when a form is sent. Google Analytics uses cookies and receives information such as your IP address, browser and device type, and the pages you visit. Google handles that information under its own privacy policy. You can block these cookies in your browser settings or with Google's opt-out browser add-on.",
+      "This website uses Google Analytics and the Meta (Facebook) pixel to count visits and enquiries and to see which of our ads they came from. These tools set their own cookies in your browser and receive:",
+      [
+        "The pages you visit on this site, with your IP address, browser and device details, and the ad you clicked to get here, if any.",
+        "That an enquiry was sent or that you tapped our phone number, not what the enquiry said.",
+        "When you send an enquiry, a scrambled (hashed) copy of your email address, phone number and name, sent to Meta from our server (the Meta Conversions API) through the service that runs our advertising, so Meta can match it to an ad.",
+      ],
+      "Google and Meta use this under their own privacy policies, and may use it to show you our ads, or others, elsewhere.",
+    ],
+  },
+  {
+    heading: "Your ad choices",
+    body: [
+      "Use the “Do Not Sell or Share My Personal Information” link at the foot of every page to opt out. On that browser, the Meta pixel stops, this website sends nothing to Meta from our server and Google's advertising data is restricted. We also treat a Global Privacy Control signal from your browser as the same opt-out, automatically.",
+      "Visitors in the European Union, the EEA, the United Kingdom and Switzerland are asked first: until you accept, these tags set no cookies and nothing is sent to Meta. You can change your answer with the same link.",
+      "You can also block cookies in your browser, use Google's opt-out browser add-on, and change your Google and Facebook ad settings.",
     ],
   },
   {
     heading: "What we do with it",
     body: [
       "We use what you send to answer you — by phone, text or email — and to work out which homes and which lending paths actually fit your situation. Enquiries may be forwarded to the customer-management system we use to keep track of conversations.",
-      "We do not sell your information. We do not pass it to a lender, an insurer or a community without you asking us to.",
+      "We do not sell your information for money. Some state laws, such as California's, count the ad measurement described above as “selling” or “sharing”; the “Do Not Sell or Share” link covers it. We do not pass your information to a lender, an insurer or a community without you asking us to.",
     ],
   },
   {
@@ -144,6 +158,12 @@ export const terms: LegalSection[] = [
     heading: "Enquiries you send",
     body: [
       "Send us accurate information and do not send anyone else's. By sending an enquiry you are asking us to contact you about it, by phone, text or email; you can ask us to stop at any time.",
+    ],
+  },
+  {
+    heading: "Privacy and cookies",
+    body: [
+      "Our privacy policy at /privacy-policy explains what this site collects, including the measurement tags and cookies it uses, and how to opt out. It forms part of these terms.",
     ],
   },
   {
