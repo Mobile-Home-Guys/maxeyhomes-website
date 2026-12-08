@@ -17,7 +17,7 @@
  * Written in builder order — Clayton, then Marathon, then Champion — which
  * is the order /listings shows by default.
  *
- * 100 homes: 49 double, 12 tiny, 39 single.
+ * 99 homes: 48 double, 12 tiny, 39 single.
  *
  * Anything a human decides — what is standing on the lot, what is featured,
  * what is sold — is NOT in here. That lives in `lotState` in
@@ -1705,22 +1705,6 @@ export const catalogue: CatalogueEntry[] = [
     scenes: [{"kind":"exterior","caption":"Prime 3260H32P03 042 — representative Prime Series double-section exterior, not this exact model"}],
     sourceUrl: "https://www.maxeycustomhomes.com/api/listings?includeSold=1",
     planImage: "/photos/plans/prime-3260h32p03-042.webp",
-  },
-  {
-    slug: "prime-3276h42p03",
-    name: "Prime 3276H42P03",
-    construction: "manufactured",
-    builder: "Champion Homes",
-    series: "Prime Series",
-    model: "3276H42P03",
-    beds: 4,
-    baths: 2,
-    sqft: 1700,
-    sections: "double",
-    sizeCategory: "double",
-    scenes: [{"kind":"exterior","caption":"Prime 3276H42P03 — representative Prime Series double-section exterior, not this exact model"}],
-    sourceUrl: "https://www.maxeycustomhomes.com/api/listings?includeSold=1",
-    planImage: "/photos/plans/prime-3276h42p03.webp",
   },
   {
     slug: "prime-3256h32p03",

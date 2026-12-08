@@ -202,10 +202,10 @@ const lotState: Record<string, Partial<Listing>> = {
   "mini-series-buttercup": { status: "available", onLot: true, featured: true },
   "prime-series-2856h32p01": { status: "available", onLot: true, featured: true },
   "prime-series-2876h53p01": { status: "available", onLot: true, featured: true },
-  /* CHPR3276H42P03. The catalogue holds this model twice — this listing and
-     "Prime Series / 3276H42P03" — and this is the one Maxey's own site marks
-     as its lot model. */
-  "prime-3276h42p03": { status: "available", onLot: true, featured: true },
+  /* CHPR3276H42P03, 2,305 sq ft, on the lot. The feed's other listing of
+     this model ("Prime 3276H42P03", 1,700 sq ft) is dropped in the importer
+     (`DROPPED`). */
+  "prime-series-3276h42p03": { status: "available", onLot: true, featured: true },
   "the-red-river": { status: "available", onLot: true, featured: true },
   "the-swisher": { status: "available", onLot: true, featured: true },
   "origin-series-aspen": { status: "available", onLot: true, featured: true },
