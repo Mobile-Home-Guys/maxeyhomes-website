@@ -107,11 +107,25 @@ export async function generateMetadata(
     `${price}. Financing, delivery and setup available.`,
   ].join(" ");
 
+  const sharePhoto =
+    photoFor(`${listing.slug}/exterior`) ??
+    photoFor(`${listing.slug}/${listing.scenes?.[0]?.kind ?? "exterior"}`);
+  const base = pageMetadata({
+    title: `${title} – ${listing.beds} Bed, ${listing.baths} Bath ${sizeTitle(listing)} for Sale in ${site.address.city}, ${site.address.region}`,
+    description,
+    path: `/listings/${listing.slug}`,
+  });
+
   return {
-    ...pageMetadata({
-      title: `${title} – ${listing.beds} Bed, ${listing.baths} Bath ${sizeTitle(listing)} for Sale in ${site.address.city}, ${site.address.region}`,
-      description,
-      path: `/listings/${listing.slug}`,
+    ...base,
+    // A shared listing link shows this home's own photograph; with none,
+    // the site-wide card from app/opengraph-image.jpg is used instead.
+    ...(sharePhoto && {
+      openGraph: {
+        ...base.openGraph,
+        images: [{ url: sharePhoto, alt: `${title} · ${site.name}` }],
+      },
+      twitter: { card: "summary_large_image", images: [sharePhoto] },
     }),
   };
 }
