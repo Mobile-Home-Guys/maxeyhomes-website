@@ -5,6 +5,7 @@ import { Reveal } from "@/components/reveal";
 import { ButtonLink, Container, Icon } from "@/components/ui";
 import { postBySlug, publishedPosts } from "@/lib/blog";
 import { pages } from "@/lib/page-config";
+import { ogImage } from "@/lib/seo";
 
 const postDate = new Intl.DateTimeFormat("en-US", {
   month: "long",
@@ -34,6 +35,7 @@ export async function generateMetadata(
       description: post.excerpt,
       url: `/blog/${post.slug}`,
       publishedTime: post.publishedOn,
+      images: [ogImage],
     },
   };
 }

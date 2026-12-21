@@ -2,6 +2,19 @@ import type { Metadata } from "next";
 import { site } from "./site";
 
 /**
+ * The link-preview card, app/opengraph-image.jpg (built by
+ * scripts/build-og-image.mjs). The root picks it up by file convention, but a
+ * page that sets its own `openGraph` replaces that block and loses the image,
+ * so every such block lists it again from here.
+ */
+export const ogImage = {
+  url: "/opengraph-image.jpg",
+  width: 1200,
+  height: 630,
+  alt: `${site.name} — manufactured homes in ${site.address.city}, ${site.stateName}`,
+};
+
+/**
  * Metadata for a page written to be found.
  *
  * The title is absolute — product and place first, the business name last —
@@ -33,6 +46,7 @@ export function pageMetadata({
       title: full,
       description,
       url: path,
+      images: [ogImage],
     },
   };
 }

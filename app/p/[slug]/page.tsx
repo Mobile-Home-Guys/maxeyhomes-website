@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Landing } from "@/components/landing";
 import { customPageBySlug, publishedCustomPages } from "@/lib/custom-pages";
 import { listings } from "@/lib/homes";
+import { ogImage } from "@/lib/seo";
 
 /**
  * A custom page is the landing page with the listings band narrowed to one
@@ -27,6 +28,7 @@ export async function generateMetadata(props: PageProps<"/p/[slug]">): Promise<M
       title: page.title,
       description: page.description ?? page.subheadline,
       url: `/p/${page.slug}`,
+      images: [ogImage],
     },
   };
 }
