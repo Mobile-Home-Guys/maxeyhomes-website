@@ -4,6 +4,7 @@ import { listings } from "@/lib/homes";
 import { site } from "@/lib/site";
 import { parseAttribution } from "@/lib/attribution";
 import { submitLead } from "@/lib/ghl/submit";
+import { sendTourNotice } from "@/lib/tour-notice";
 import { TIME_SLOTS, type WalkthroughField, type WalkthroughState } from "@/lib/walkthrough";
 
 const digits = (s: string) => s.replace(/\D/g, "");
@@ -16,7 +17,9 @@ const clean = (v: FormDataEntryValue | null, max = 200) =>
  *
  * It used to resolve locally and go nowhere, which was fine for a template
  * and a quiet way to lose a lead on a live site. It now goes where every
- * other form goes: `lib/ghl/submit.ts`.
+ * other form goes: `lib/ghl/submit.ts`. Once GHL has the contact, it then
+ * tells the AI app (`lib/tour-notice.ts`) so the lead's pipeline card goes to
+ * Lot Appointment.
  *
  * Validation mirrors what the form checked in the browser, because a Server
  * Function is reachable by direct POST and the browser's checks are a
@@ -96,6 +99,12 @@ export async function requestWalkthrough(
       values,
       callFirst,
     };
+  }
+
+  /* A walkthrough asked for is a lot appointment: the AI app moves the
+     contact's card there. Only when GHL took the contact; never throws. */
+  if (result.contactId) {
+    await sendTourNotice(result.contactId, "request", process.env.GHL_LOCATION_ID);
   }
 
   return {
